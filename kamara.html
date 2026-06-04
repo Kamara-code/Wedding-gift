@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BridalVault — Lock Love. Unlock Milestones.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#080808;
+  --obsidian:#0e0e0e;
+  --charcoal:#141414;
+  --graphite:#1c1c1c;
+  --surface:#242424;
+  --gold:#C9A84C;
+  --gold-light:#E8C97A;
+  --gold-dim:#8A6F30;
+  --gold-glow:rgba(201,168,76,0.18);
+  --gold-border:rgba(201,168,76,0.25);
+  --ivory:#F5F0E8;
+  --ivory-dim:rgba(245,240,232,0.55);
+  --ivory-faint:rgba(245,240,232,0.15);
+  --muted:rgba(245,240,232,0.35);
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--void);color:var(--ivory);overflow-x:hidden}
+
+/* ── GRAIN OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9997;opacity:.6
+}
+
+/* ── CUSTOM CURSOR ── */
+@media(pointer:fine){
+  body{cursor:none}
+  .cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s}
+  .cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;opacity:.4}
+}
+@media(pointer:coarse){.cursor,.cursor-ring{display:none}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  height:var(--nav-h);padding:0 40px;
+  background:rgba(8,8,8,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--gold-border);
+}
+.nav-logo{
+  font-family:'Cinzel',serif;font-size:17px;font-weight:600;
+  color:var(--ivory);letter-spacing:.12em;display:flex;align-items:center;gap:10px
+}
+.nav-logo-icon{
+  width:28px;height:28px;border:1px solid var(--gold-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--gold);
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{
+  font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-phantom-nav{
+  display:flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#7c5cbf,#5a3d9a);
+  color:white;border:none;padding:8px 14px;
+  font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s
+}
+.btn-phantom-nav:hover{opacity:.8}
+.btn-nav-gold{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--gold-border);padding:8px 18px;
+  font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:.12em;
+  cursor:pointer;transition:all .25s
+}
+.btn-nav-gold:hover{background:var(--gold);color:var(--void)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1px;background:var(--ivory);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+.mobile-drawer{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+  background:var(--obsidian);z-index:190;
+  border-bottom:1px solid var(--gold-border);
+  padding:28px 24px;flex-direction:column;gap:0;
+}
+.mobile-drawer.open{display:flex}
+.mobile-drawer a{padding:16px 0;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-dim);text-decoration:none;border-bottom:1px solid rgba(201,168,76,.1)}
+.mobile-drawer a:last-child{border-bottom:none}
+.mobile-drawer-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--gold);padding:10px 0;overflow:hidden}
+.marquee-track{display:flex;animation:marquee 35s linear infinite;white-space:nowrap}
+.marquee-item{
+  flex-shrink:0;font-family:'Cinzel',serif;font-size:9px;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--void);
+  padding:0 32px;display:flex;align-items:center;gap:16px
+}
+.marquee-item::after{content:'◆';font-size:6px;opacity:.5}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;padding-top:var(--nav-h);
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 480px;
+}
+/* Radial glow background */
+.hero::before{
+  content:'';position:absolute;
+  top:20%;left:10%;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 65%);
+  pointer-events:none
+}
+.hero-bg-word{
+  position:absolute;font-family:'Cormorant Garamond',serif;
+  font-size:clamp(100px,20vw,320px);font-weight:300;font-style:italic;
+  color:transparent;-webkit-text-stroke:1px rgba(201,168,76,.04);
+  bottom:-2%;right:-2%;white-space:nowrap;pointer-events:none;line-height:1;z-index:0
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 56px;position:relative;z-index:2
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;margin-bottom:32px
+}
+.eyebrow-line{width:32px;height:1px;background:var(--gold)}
+.eyebrow-text{font-size:9px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,6vw,96px);font-weight:300;line-height:1;
+  color:var(--ivory);margin-bottom:28px;letter-spacing:-.01em
+}
+.hero h1 strong{font-weight:600;color:var(--gold);font-style:italic;display:block}
+.hero-sub{
+  font-size:14px;line-height:1.8;color:var(--muted);
+  max-width:440px;margin-bottom:44px;font-weight:300
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-vault{
+  background:var(--gold);color:var(--void);border:none;
+  padding:15px 36px;font-family:'Cinzel',serif;font-size:11px;
+  font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;position:relative;overflow:hidden
+}
+.btn-vault::after{
+  content:'';position:absolute;inset:0;
+  background:var(--void);transform:translateX(-101%);transition:transform .35s
+}
+.btn-vault:hover::after{transform:translateX(0)}
+.btn-vault span{position:relative;z-index:1}
+.btn-vault:hover span{color:var(--gold)}
+.btn-outline{
+  background:transparent;color:var(--ivory-dim);
+  border:1px solid rgba(245,240,232,.2);
+  padding:14px 28px;font-family:'DM Sans',sans-serif;font-size:11px;
+  font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+  display:flex;gap:40px;margin-top:52px;padding-top:36px;
+  border-top:1px solid rgba(201,168,76,.15);flex-wrap:wrap
+}
+.hero-stat-num{
+  font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;
+  color:var(--gold);line-height:1;margin-bottom:5px
+}
+.hero-stat-lbl{font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* HERO RIGHT — Vault Panel */
+.hero-right{
+  background:var(--obsidian);border-left:1px solid var(--gold-border);
+  display:flex;flex-direction:column;padding:48px 36px;
+  position:relative;overflow:hidden;z-index:2
+}
+.hero-right::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 65%);
+  pointer-events:none
+}
+.vault-panel-label{
+  font-size:8px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:8px
+}
+.vault-live-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:glow-pulse 2s infinite}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 4px var(--gold)}50%{box-shadow:0 0 10px var(--gold),0 0 20px rgba(201,168,76,.4)}}
+
+/* Registry item card */
+.registry-item{
+  border:1px solid var(--gold-border);padding:20px;margin-bottom:12px;
+  background:var(--gold-glow);position:relative;overflow:hidden;cursor:pointer;
+  transition:border-color .2s,background .2s
+}
+.registry-item:hover{border-color:var(--gold);background:rgba(201,168,76,.12)}
+.registry-item-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.registry-item-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--ivory);line-height:1.2}
+.registry-item-cat{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.registry-item-price{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--gold)}
+.registry-prog-bar{height:2px;background:rgba(201,168,76,.15);margin-bottom:8px;overflow:hidden}
+.registry-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));transition:width 1s}
+.registry-prog-row{display:flex;justify-content:space-between}
+.registry-prog-pct{font-size:9px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+.registry-prog-meta{font-size:9px;color:var(--muted)}
+
+/* Vault milestone row */
+.vault-milestone-row{
+  display:flex;gap:8px;margin-top:16px;padding-top:16px;
+  border-top:1px solid rgba(201,168,76,.1)
+}
+.milestone-chip{
+  flex:1;padding:8px 6px;text-align:center;
+  border:1px solid rgba(201,168,76,.2);background:transparent;
+  font-size:8px;font-family:'DM Sans',sans-serif;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  cursor:pointer;transition:all .2s
+}
+.milestone-chip.active{background:var(--gold);color:var(--void);border-color:var(--gold)}
+.milestone-chip:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+
+.btn-gift-now{
+  width:100%;background:var(--gold);color:var(--void);border:none;
+  padding:14px;margin-top:16px;font-family:'Cinzel',serif;
+  font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s
+}
+.btn-gift-now:hover{background:var(--gold-light)}
+
+/* ── HOW IT WORKS ── */
+.section{padding:100px 56px}
+.section-eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px
+}
+.section-eyebrow-line{width:28px;height:1px;background:var(--gold)}
+.section-eyebrow-text{font-size:9px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,64px);
+  font-weight:300;line-height:1.1;color:var(--ivory);letter-spacing:-.01em;margin-bottom:12px
+}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-desc{font-size:13px;line-height:1.8;color:var(--muted);max-width:380px;font-weight:300}
+
+.steps-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--gold-border);margin-top:56px
+}
+.step-item{
+  padding:40px 28px;border-right:1px solid var(--gold-border);
+  position:relative;overflow:hidden;transition:background .3s
+}
+.step-item:last-child{border-right:none}
+.step-item:hover{background:var(--gold-glow)}
+.step-item-bar{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s
+}
+.step-item:hover .step-item-bar{transform:scaleX(1)}
+.step-num{
+  font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:300;
+  color:rgba(201,168,76,.08);line-height:1;margin-bottom:8px
+}
+.step-icon{font-size:22px;margin-bottom:12px}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--ivory);margin-bottom:10px;line-height:1.2}
+.step-desc{font-size:12px;line-height:1.75;color:var(--muted);font-weight:300}
+
+/* ── VAULT REGISTRY DEMO ── */
+.vault-section{
+  padding:100px 56px;background:var(--obsidian);
+  position:relative;overflow:hidden
+}
+.vault-section::before{
+  content:'VAULT';position:absolute;font-family:'Cormorant Garamond',serif;
+  font-size:clamp(140px,22vw,360px);font-weight:300;font-style:italic;
+  color:transparent;-webkit-text-stroke:1px rgba(201,168,76,.03);
+  bottom:-60px;right:-30px;pointer-events:none;line-height:1
+}
+.vault-demo-grid{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start;position:relative;z-index:1}
+
+.vault-registry{background:var(--charcoal);border:1px solid var(--gold-border);overflow:hidden}
+.vault-registry-head{
+  background:linear-gradient(135deg,#1a1208,#0e0e0e);
+  padding:32px 32px 0;position:relative;overflow:hidden
+}
+.vault-registry-head::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:50px;
+  background:linear-gradient(to top,var(--charcoal),transparent)
+}
+.vault-gold-ornament{
+  position:absolute;inset:0;opacity:.03;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 18px,rgba(201,168,76,1) 18px,rgba(201,168,76,1) 19px),
+    repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(201,168,76,1) 18px,rgba(201,168,76,1) 19px)
+}
+.vault-couple-name{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,42px);
+  font-weight:600;font-style:italic;color:var(--ivory);
+  line-height:1.1;margin-bottom:6px;position:relative;z-index:1
+}
+.vault-wedding-date{
+  font-size:9px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:32px;position:relative;z-index:1;
+  display:flex;align-items:center;gap:8px
+}
+.vault-wedding-date::before{content:'◆';font-size:6px}
+.vault-registry-body{padding:28px 32px 32px}
+
+/* Gift items list */
+.gift-items{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.gift-item{
+  display:grid;grid-template-columns:36px 1fr auto;gap:14px;
+  align-items:center;padding:14px 16px;
+  border:1px solid rgba(201,168,76,.12);background:rgba(201,168,76,.03);
+  cursor:pointer;transition:all .2s
+}
+.gift-item:hover{border-color:var(--gold);background:rgba(201,168,76,.08)}
+.gift-item.funded{border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.07)}
+.gift-item-icon{font-size:18px;text-align:center}
+.gift-item-name{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--ivory);line-height:1.2;margin-bottom:2px}
+.gift-item-milestone{
+  font-size:8px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold-dim);font-weight:500
+}
+.gift-item-amount{
+  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;
+  color:var(--gold);text-align:right;white-space:nowrap
+}
+.gift-item-status{font-size:8px;text-transform:uppercase;letter-spacing:.1em;text-align:right;margin-top:2px}
+.status-funded{color:#4CAF50}
+.status-partial{color:var(--gold)}
+.status-open{color:var(--muted)}
+
+/* Vault total */
+.vault-total-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--gold-border);margin-bottom:20px
+}
+.vault-stat{
+  padding:16px;text-align:center;border-right:1px solid var(--gold-border)
+}
+.vault-stat:last-child{border-right:none}
+.vault-stat-val{
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  color:var(--gold);display:block;line-height:1;margin-bottom:4px
+}
+.vault-stat-lbl{font-size:8px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+.btn-gift-registry{
+  width:100%;background:var(--charcoal);color:var(--gold);
+  border:1px solid var(--gold-border);padding:14px;
+  font-family:'Cinzel',serif;font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;
+  margin-bottom:10px
+}
+.btn-gift-registry:hover{background:var(--gold);color:var(--void)}
+.share-row{display:flex;gap:8px}
+.share-btn{
+  flex:1;padding:9px;border:1px solid rgba(201,168,76,.2);background:transparent;
+  font-size:9px;font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .2s
+}
+.share-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Gift panel */
+.gift-panel{
+  background:var(--graphite);border:1px solid var(--gold-border);
+  padding:32px;color:var(--ivory)
+}
+.panel-title{
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  font-style:italic;color:var(--ivory);margin-bottom:6px
+}
+.panel-sub{font-size:11px;color:var(--muted);margin-bottom:24px;line-height:1.65;font-weight:300}
+
+/* Milestone selector */
+.milestone-section-title{
+  font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px
+}
+.milestone-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.ms-btn{
+  padding:12px 8px;text-align:center;border:1px solid rgba(201,168,76,.2);
+  background:transparent;font-size:10px;font-family:'DM Sans',sans-serif;
+  font-weight:500;letter-spacing:.06em;color:var(--muted);cursor:pointer;transition:all .2s
+}
+.ms-btn.active,.ms-btn:hover{background:rgba(201,168,76,.12);border-color:var(--gold);color:var(--gold)}
+.ms-icon{font-size:14px;display:block;margin-bottom:5px}
+
+/* Phantom in panel */
+.panel-phantom-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,#7c5cbf,#5a3d9a);
+  color:white;border:none;padding:11px;margin-bottom:16px;
+  font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s
+}
+.panel-phantom-btn:hover{opacity:.85}
+.panel-wallet-info{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 12px;margin-bottom:14px;
+  background:rgba(124,92,191,.12);border:1px solid rgba(124,92,191,.3);
+  font-size:10px;color:rgba(255,255,255,.6);display:none
+}
+.panel-wallet-info.show{display:flex}
+.wallet-dot-green{width:6px;height:6px;border-radius:50%;background:#4CAF50;flex-shrink:0}
+
+.curr-tabs{display:flex;border:1px solid var(--gold-border);overflow:hidden;margin-bottom:14px}
+.curr-tab{
+  flex:1;padding:8px 4px;text-align:center;font-size:9px;font-weight:600;
+  letter-spacing:.06em;background:transparent;border:none;
+  color:var(--muted);cursor:pointer;transition:all .2s;
+  border-right:1px solid var(--gold-border)
+}
+.curr-tab:last-child{border-right:none}
+.curr-tab.active{background:var(--gold);color:var(--void)}
+.curr-tab:hover:not(.active){color:var(--gold)}
+
+.amt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.amt-btn{
+  padding:12px 4px;text-align:center;border:1px solid rgba(201,168,76,.2);
+  background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;
+  font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s
+}
+.amt-btn:hover,.amt-btn.active{background:rgba(201,168,76,.15);border-color:var(--gold);color:var(--gold)}
+
+.form-field{margin-bottom:11px}
+.form-lbl{
+  display:block;font-size:8px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px
+}
+.form-inp{
+  width:100%;background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.18);
+  color:var(--ivory);padding:11px 12px;font-family:'DM Sans',sans-serif;
+  font-size:12px;outline:none;transition:border-color .2s
+}
+.form-inp::placeholder{color:rgba(245,240,232,.2)}
+.form-inp:focus{border-color:var(--gold)}
+.form-note{font-size:9px;color:rgba(245,240,232,.2);margin-top:5px;line-height:1.6}
+
+.btn-send-gift{
+  width:100%;background:var(--gold);color:var(--void);border:none;
+  padding:14px;margin-top:14px;font-family:'Cinzel',serif;
+  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s
+}
+.btn-send-gift:hover{background:var(--gold-light)}
+
+/* ── DONOR WALL ── */
+.donor-section{padding:100px 56px;background:var(--charcoal)}
+.donor-grid{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start;margin-top:56px}
+.donor-wall-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,36px);
+  font-weight:300;line-height:1.2;color:var(--ivory);margin-bottom:14px
+}
+.donor-wall-title em{font-style:italic;color:var(--gold)}
+.donor-wall-desc{font-size:12px;line-height:1.8;color:var(--muted);font-weight:300}
+
+.donor-feed{
+  display:flex;flex-direction:column;border:1px solid var(--gold-border);
+  background:var(--obsidian);overflow:hidden;max-height:440px;overflow-y:auto
+}
+.donor-row{
+  display:grid;grid-template-columns:42px 1fr auto;gap:14px;
+  align-items:center;padding:16px 20px;border-bottom:1px solid rgba(201,168,76,.08);
+  transition:background .2s;animation:fadeSlide .4s ease both
+}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
+.donor-row:last-child{border-bottom:none}
+.donor-row:hover{background:var(--gold-glow)}
+.donor-avatar{
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;
+  color:var(--void);flex-shrink:0;border:1px solid var(--gold-border)
+}
+.donor-name{font-size:12px;font-weight:500;color:var(--ivory);margin-bottom:2px}
+.donor-milestone{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim)}
+.donor-amt{
+  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;
+  color:var(--gold);flex-shrink:0;white-space:nowrap
+}
+
+/* ── MILESTONES EXPLAINER ── */
+.milestones-section{padding:100px 56px;background:var(--void);position:relative;overflow:hidden}
+.milestones-section::before{
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.04) 0%,transparent 65%);
+  pointer-events:none
+}
+.milestones-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--gold-border);border:1px solid var(--gold-border);
+  margin-top:56px;position:relative;z-index:1
+}
+.milestone-card{
+  background:var(--void);padding:40px 32px;position:relative;overflow:hidden;
+  transition:background .3s
+}
+.milestone-card:hover{background:var(--gold-glow)}
+.milestone-card-glow{
+  position:absolute;top:-40px;left:-40px;width:200px;height:200px;
+  border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 65%);
+  pointer-events:none;opacity:0;transition:opacity .4s
+}
+.milestone-card:hover .milestone-card-glow{opacity:1}
+.milestone-number{
+  font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;font-style:italic;
+  color:rgba(201,168,76,.06);line-height:1;margin-bottom:4px
+}
+.milestone-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+  border:1px solid var(--gold-border);margin-bottom:14px;
+  font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)
+}
+.milestone-badge-dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.milestone-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--ivory);margin-bottom:10px;line-height:1.2}
+.milestone-desc{font-size:12px;line-height:1.75;color:var(--muted);font-weight:300}
+.milestone-lock{font-size:24px;margin-top:16px;opacity:.5}
+
+/* ── PHANTOM SECTION ── */
+.phantom-section{
+  padding:100px 56px;
+  background:linear-gradient(135deg,#0a0a0a,#0e0a1a)
+}
+.phantom-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.phantom-text h2{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,52px);
+  font-weight:300;color:var(--ivory);line-height:1.1;margin:16px 0 20px;letter-spacing:-.01em
+}
+.phantom-text h2 em{font-style:italic;color:#ab9ff2}
+.phantom-text p{font-size:13px;line-height:1.85;color:var(--muted);font-weight:300}
+.phantom-features{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.phantom-feat{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:16px;border:1px solid rgba(171,159,242,.12);
+  background:rgba(171,159,242,.04)
+}
+.phantom-feat-icon{font-size:18px;flex-shrink:0;margin-top:2px}
+.phantom-feat-title{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ivory);margin-bottom:4px}
+.phantom-feat-desc{font-size:11px;color:var(--muted);line-height:1.6;font-weight:300}
+
+.phantom-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(171,159,242,.2);
+  padding:36px;position:relative
+}
+.phantom-card::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(171,159,242,.1) 0%,transparent 65%);pointer-events:none
+}
+.phantom-status{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border:1px solid rgba(171,159,242,.2);
+  background:rgba(171,159,242,.06);margin-bottom:20px
+}
+.phantom-dot{width:7px;height:7px;border-radius:50%;background:#444;flex-shrink:0;transition:background .3s}
+.phantom-dot.connected{background:#4CAF50;box-shadow:0 0 8px rgba(76,175,80,.5)}
+.phantom-status-text{font-size:10px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.06em}
+.phantom-wallet-display{
+  display:none;padding:14px;
+  background:rgba(76,175,80,.06);border:1px solid rgba(76,175,80,.25);
+  margin-bottom:18px
+}
+.phantom-wallet-display.show{display:block}
+.phantom-addr{font-family:'Courier New',monospace;font-size:11px;color:#ab9ff2;word-break:break-all;margin-bottom:7px}
+.phantom-bal{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--ivory)}
+.phantom-bal span{font-size:11px;color:var(--muted);font-family:'DM Sans',sans-serif;margin-left:5px}
+.btn-connect-phantom{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#ab9ff2,#7c5cbf);color:white;border:none;
+  padding:15px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;margin-bottom:10px
+}
+.btn-connect-phantom:hover{opacity:.85}
+.btn-disconnect{
+  width:100%;background:transparent;color:rgba(255,255,255,.35);
+  border:1px solid rgba(255,255,255,.12);padding:11px;
+  font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:none
+}
+.btn-disconnect.show{display:block}
+.btn-disconnect:hover{border-color:rgba(255,80,80,.4);color:rgba(255,80,80,.7)}
+.phantom-note{font-size:9px;color:rgba(255,255,255,.18);text-align:center;margin-top:10px;line-height:1.6}
+.phantom-txn-list{margin-top:18px;border-top:1px solid rgba(255,255,255,.07);padding-top:14px;display:none}
+.phantom-txn-list.show{display:block}
+.phantom-txn-head{font-size:8px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px}
+.phantom-txn-item{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.phantom-txn-item:last-child{border-bottom:none}
+.txn-hash{font-family:'Courier New',monospace;font-size:10px;color:#ab9ff2}
+.txn-amt{font-size:11px;font-weight:600;color:#4CAF50}
+
+/* ── FAQ ── */
+.faq-section{padding:100px 56px;background:var(--obsidian)}
+.faq-inner{display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:start}
+.faq-list{display:flex;flex-direction:column;border:1px solid var(--gold-border)}
+.faq-item{border-bottom:1px solid rgba(201,168,76,.12);overflow:hidden}
+.faq-item:last-child{border-bottom:none}
+.faq-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:20px 28px;background:transparent;border:none;cursor:pointer;
+  text-align:left;transition:background .2s;gap:16px
+}
+.faq-trigger:hover{background:var(--gold-glow)}
+.faq-q{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--ivory)}
+.faq-icon{font-size:16px;color:var(--gold);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-body{max-height:200px}
+.faq-a{padding:0 28px 20px;font-size:12px;line-height:1.8;color:var(--muted);font-weight:300}
+
+/* ── FOOTER ── */
+footer{background:var(--void);border-top:1px solid var(--gold-border);color:var(--ivory);padding:64px 56px 40px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:56px;margin-bottom:48px}
+.footer-logo{font-family:'Cinzel',serif;font-size:20px;font-weight:600;color:var(--ivory);margin-bottom:14px}
+.footer-logo span{color:var(--gold)}
+.footer-brand-desc{font-size:12px;line-height:1.75;color:var(--muted);font-weight:300}
+.footer-col-title{font-size:8px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:18px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:300}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid rgba(201,168,76,.1);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px
+}
+.footer-copy{font-size:9px;color:rgba(245,240,232,.2);letter-spacing:.1em}
+
+/* ── MODAL ── */
+.overlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:16px
+}
+.overlay.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--charcoal);border:1px solid var(--gold-border);
+  max-width:480px;width:100%;position:relative;
+  max-height:90svh;overflow-y:auto;
+  animation:slideUp .3s ease
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.modal-top{
+  background:var(--obsidian);padding:28px 28px 22px;
+  border-bottom:1px solid var(--gold-border);position:sticky;top:0;z-index:1
+}
+.modal-close{
+  position:absolute;top:14px;right:18px;background:none;border:none;
+  font-size:20px;color:var(--muted);cursor:pointer;transition:color .2s;line-height:1
+}
+.modal-close:hover{color:var(--gold)}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;font-style:italic;color:var(--ivory);margin-bottom:3px}
+.modal-subtitle{font-size:10px;color:var(--muted);font-weight:300;letter-spacing:.06em}
+.modal-body{padding:24px 28px}
+.modal-curr-tabs{display:flex;border:1px solid var(--gold-border);overflow:hidden;margin-bottom:16px}
+.modal-curr-tab{
+  flex:1;padding:9px 4px;text-align:center;font-size:9px;font-weight:600;
+  letter-spacing:.06em;background:transparent;border:none;
+  color:var(--muted);cursor:pointer;transition:all .2s;border-right:1px solid var(--gold-border)
+}
+.modal-curr-tab:last-child{border-right:none}
+.modal-curr-tab.active{background:var(--gold);color:var(--void)}
+.modal-curr-tab:hover:not(.active){color:var(--gold)}
+.modal-amts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px}
+.modal-chip{
+  padding:13px;text-align:center;border:1px solid var(--gold-border);
+  background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;
+  font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s
+}
+.modal-chip:hover,.modal-chip.active{background:var(--gold);color:var(--void);border-color:var(--gold)}
+.modal-field{margin-bottom:12px}
+.modal-lbl{display:block;font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.modal-inp{
+  width:100%;background:rgba(201,168,76,.04);border:1px solid var(--gold-border);
+  color:var(--ivory);padding:12px 13px;font-family:'DM Sans',sans-serif;
+  font-size:13px;outline:none;transition:border-color .2s
+}
+.modal-inp:focus{border-color:var(--gold)}
+.modal-inp::placeholder{color:rgba(245,240,232,.18)}
+.modal-btn{
+  width:100%;background:var(--gold);color:var(--void);border:none;padding:15px;
+  margin-top:16px;font-family:'Cinzel',serif;font-size:11px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s
+}
+.modal-btn:hover{background:var(--gold-light)}
+.modal-success{display:none;text-align:center;padding:16px 0}
+.modal-success.show{display:block;animation:fadeIn .3s ease}
+.success-mark{font-size:44px;margin-bottom:14px}
+.success-h{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;font-style:italic;color:var(--ivory);margin-bottom:8px}
+.success-p{font-size:12px;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--obsidian);color:var(--ivory);
+  padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;
+  border:1px solid var(--gold-border);border-left:3px solid var(--gold);
+  opacity:0;transition:all .35s;z-index:400;white-space:nowrap;
+  max-width:calc(100vw - 32px);text-align:center
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(min-width:1400px){
+  .hero{grid-template-columns:1fr 560px}
+  .section,.vault-section,.donor-section,.milestones-section,.phantom-section,.faq-section{padding:120px 80px}
+  footer{padding:80px 80px 40px}
+  nav{padding:0 80px}
+}
+@media(max-width:1199px){
+  .hero{grid-template-columns:1fr 400px}
+  .hero-left{padding:60px 40px}
+  .vault-demo-grid{grid-template-columns:1fr 320px;gap:32px}
+}
+@media(max-width:959px){
+  :root{--nav-h:62px}
+  .nav-links{display:none}
+  .btn-nav-gold{display:none}
+  .btn-phantom-nav{display:none}
+  .hamburger{display:flex}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:48px 24px 40px}
+  .hero-bg-word{display:none}
+  .hero-right{min-height:auto;border-left:none;border-top:1px solid var(--gold-border)}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .step-item:nth-child(2){border-right:none}
+  .step-item:nth-child(3){border-top:1px solid var(--gold-border)}
+  .section,.vault-section,.donor-section,.milestones-section,.phantom-section,.faq-section{padding:64px 24px}
+  footer{padding:56px 24px 32px}
+  .vault-demo-grid{grid-template-columns:1fr;gap:28px}
+  .donor-grid{grid-template-columns:1fr;gap:32px}
+  .phantom-inner{grid-template-columns:1fr;gap:40px}
+  .faq-inner{grid-template-columns:1fr;gap:36px}
+  .milestones-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:767px){
+  nav{padding:0 16px}
+  .hero-left{padding:40px 16px 32px}
+  .hero-stats{gap:24px}
+  .hero-actions{flex-direction:column}
+  .btn-vault,.btn-outline{width:100%;text-align:center}
+  .steps-grid{grid-template-columns:1fr}
+  .step-item{border-right:none;border-bottom:1px solid var(--gold-border)}
+  .step-item:last-child{border-bottom:none}
+  .section,.vault-section,.donor-section,.milestones-section,.phantom-section,.faq-section{padding:56px 16px}
+  footer{padding:48px 16px 28px}
+  .footer-grid{grid-template-columns:1fr}
+  .modal-amts{grid-template-columns:repeat(2,1fr)}
+  .milestones-grid{grid-template-columns:1fr}
+}
+@media(max-width:479px){
+  .hero-right{padding:24px 16px}
+  .gift-panel{padding:20px 16px}
+  .vault-registry-body{padding:20px 16px 24px}
+  .phantom-card{padding:24px 16px}
+  .faq-trigger{padding:16px 16px}
+  .modal-body{padding:16px 16px}
+  .modal-top{padding:20px 16px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">◆</div>
+    Bridal<span>Vault</span>
+  </div>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#vault">Registry</a>
+    <a href="#milestones">Milestones</a>
+    <a href="#phantom">Wallet</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-phantom-nav" id="navPhantomBtn" onclick="connectPhantom()">
+      <svg width="12" height="12" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="white" stroke-width="2" fill="none"/><circle cx="14" cy="20" r="3" fill="white"/><circle cx="26" cy="20" r="3" fill="white"/></svg>
+      <span id="navPhantomText">Phantom</span>
+    </button>
+    <button class="btn-nav-gold" onclick="openModal()">Create Vault</button>
+    <button class="hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#how" onclick="closeDrawer()">How It Works</a>
+  <a href="#vault" onclick="closeDrawer()">Registry</a>
+  <a href="#milestones" onclick="closeDrawer()">Milestones</a>
+  <a href="#phantom" onclick="closeDrawer()">Phantom Wallet</a>
+  <a href="#faq" onclick="closeDrawer()">FAQ</a>
+  <div class="mobile-drawer-btns">
+    <button class="btn-nav-gold" style="padding:12px" onclick="openModal();closeDrawer()">Create Your Vault</button>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" style="position:fixed;top:var(--nav-h);left:0;right:0;z-index:190">
+  <div class="marquee-track">
+    <div class="marquee-item">Registry Gifting</div>
+    <div class="marquee-item">Milestone Unlocks</div>
+    <div class="marquee-item">Phantom Wallet</div>
+    <div class="marquee-item">Solana Devnet</div>
+    <div class="marquee-item">Donor Wall</div>
+    <div class="marquee-item">Vault Unlocks</div>
+    <div class="marquee-item">Wedding Registry</div>
+    <div class="marquee-item">Gift Experiences</div>
+    <div class="marquee-item">Registry Gifting</div>
+    <div class="marquee-item">Milestone Unlocks</div>
+    <div class="marquee-item">Phantom Wallet</div>
+    <div class="marquee-item">Solana Devnet</div>
+    <div class="marquee-item">Donor Wall</div>
+    <div class="marquee-item">Vault Unlocks</div>
+    <div class="marquee-item">Wedding Registry</div>
+    <div class="marquee-item">Gift Experiences</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div style="height:calc(var(--nav-h) + 34px)"></div>
+<section class="hero" id="home">
+  <div class="hero-bg-word">Vault</div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Luxury Wedding Registry · On-Chain</span>
+    </div>
+    <h1>
+      Lock love.<br>
+      <strong>Unlock milestones.</strong>
+    </h1>
+    <p class="hero-sub">BridalVault lets couples curate a luxury gift registry — items and experiences that unlock at life's most sacred moments. Engagement. Wedding Day. First Anniversary. Gifts held in a vault until the moment is right.</p>
+    <div class="hero-actions">
+      <button class="btn-vault" onclick="openModal()"><span>Create Your Vault →</span></button>
+      <button class="btn-outline" onclick="document.getElementById('vault').scrollIntoView({behavior:'smooth'})">See Live Registry</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" id="heroVaults">0</div>
+        <div class="hero-stat-lbl">Vaults Created</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" id="heroGifts">0</div>
+        <div class="hero-stat-lbl">Gifts Locked</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-lbl">Unlock Milestones</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO RIGHT — vault preview -->
+  <div class="hero-right">
+    <div class="vault-panel-label">
+      <div class="vault-live-dot"></div>
+      Live Registry Preview
+    </div>
+
+    <div class="registry-item" onclick="openModal()">
+      <div class="registry-item-top">
+        <div>
+          <div class="registry-item-name">Paris Honeymoon Suite</div>
+          <div class="registry-item-cat">🔓 Unlocks · Wedding Day</div>
+        </div>
+        <div class="registry-item-price">$4,200</div>
+      </div>
+      <div class="registry-prog-bar"><div class="registry-prog-fill" style="width:72%"></div></div>
+      <div class="registry-prog-row">
+        <span class="registry-prog-pct">72% funded</span>
+        <span class="registry-prog-meta">11 of 15 gifts</span>
+      </div>
+    </div>
+
+    <div class="registry-item" onclick="openModal()">
+      <div class="registry-item-top">
+        <div>
+          <div class="registry-item-name">Le Creuset Collection</div>
+          <div class="registry-item-cat">🔒 Unlocks · First Anniversary</div>
+        </div>
+        <div class="registry-item-price">$890</div>
+      </div>
+      <div class="registry-prog-bar"><div class="registry-prog-fill" style="width:40%"></div></div>
+      <div class="registry-prog-row">
+        <span class="registry-prog-pct">40% funded</span>
+        <span class="registry-prog-meta">4 of 10 gifts</span>
+      </div>
+    </div>
+
+    <div class="vault-milestone-row">
+      <button class="milestone-chip active" onclick="activeMilestone(this)">💍 Engaged</button>
+      <button class="milestone-chip" onclick="activeMilestone(this)">🥂 Wedding</button>
+      <button class="milestone-chip" onclick="activeMilestone(this)">🌹 1st Year</button>
+    </div>
+
+    <button class="btn-gift-now" onclick="openModal()">Gift Something Beautiful →</button>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how" style="background:var(--obsidian)">
+  <div style="display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:56px;border-bottom:1px solid var(--gold-border);padding-bottom:24px;gap:24px">
+    <div>
+      <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span class="section-eyebrow-text">Process</span></div>
+      <h2 class="section-title">How the<br><em>Vault works.</em></h2>
+    </div>
+    <p class="section-desc" style="text-align:right;max-width:200px">Curated gifting. Sacred timing. Every gift held until its perfect moment.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-item-bar" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      <div class="step-num">01</div>
+      <div class="step-icon">🏛️</div>
+      <div class="step-title">Build Your Registry</div>
+      <p class="step-desc">Curate a list of experiences, heirlooms, and gifts. Assign each to a milestone — your engagement, wedding day, or first anniversary.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-item-bar" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      <div class="step-num">02</div>
+      <div class="step-icon">🔗</div>
+      <div class="step-title">Share Your Vault</div>
+      <p class="step-desc">Share a private vault link with family and friends. They browse, choose their gift, and contribute — with a personal message sealed inside.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-item-bar" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      <div class="step-num">03</div>
+      <div class="step-icon">💰</div>
+      <div class="step-title">Gifts Are Locked</div>
+      <p class="step-desc">Contributions are held securely in the vault. Guests pay in multiple currencies or SOL via Phantom — zero fees, full transparency.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-item-bar" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      <div class="step-num">04</div>
+      <div class="step-icon">🔓</div>
+      <div class="step-title">Milestone Unlocks</div>
+      <p class="step-desc">When a milestone arrives, the vault opens. The couple receives their gifts alongside every message — love delivered at exactly the right moment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VAULT REGISTRY DEMO -->
+<section class="vault-section" id="vault">
+  <div style="display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:56px;border-bottom:1px solid var(--gold-border);padding-bottom:24px;gap:24px">
+    <div>
+      <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span class="section-eyebrow-text">Live Registry</span></div>
+      <h2 class="section-title">The <em>Adeyemi</em><br>Vault.</h2>
+    </div>
+    <p class="section-desc" style="text-align:right;max-width:200px">A live demo registry. Try gifting an item and watch it update in real time.</p>
+  </div>
+  <div class="vault-demo-grid">
+    <div class="vault-registry">
+      <div class="vault-registry-head">
+        <div class="vault-gold-ornament"></div>
+        <div class="vault-couple-name">Amara & Tobenna<br>Adeyemi</div>
+        <div class="vault-wedding-date">21 June 2025 · Lagos, Nigeria</div>
+      </div>
+      <div class="vault-registry-body">
+        <div class="gift-items" id="giftItems">
+          <div class="gift-item funded" onclick="selectGiftItem(this,'Paris Honeymoon Suite','$4,200')">
+            <div class="gift-item-icon">✈️</div>
+            <div>
+              <div class="gift-item-name">Paris Honeymoon Suite</div>
+              <div class="gift-item-milestone">🥂 Wedding Day</div>
+            </div>
+            <div>
+              <div class="gift-item-amount">$4,200</div>
+              <div class="gift-item-status status-funded">72% funded</div>
+            </div>
+          </div>
+          <div class="gift-item" onclick="selectGiftItem(this,'Le Creuset Collection','$890')">
+            <div class="gift-item-icon">🍳</div>
+            <div>
+              <div class="gift-item-name">Le Creuset Collection</div>
+              <div class="gift-item-milestone">🌹 First Anniversary</div>
+            </div>
+            <div>
+              <div class="gift-item-amount">$890</div>
+              <div class="gift-item-status status-partial">40% funded</div>
+            </div>
+          </div>
+          <div class="gift-item" onclick="selectGiftItem(this,'Bespoke Wedding Album','$650')">
+            <div class="gift-item-icon">📷</div>
+            <div>
+              <div class="gift-item-name">Bespoke Wedding Album</div>
+              <div class="gift-item-milestone">🥂 Wedding Day</div>
+            </div>
+            <div>
+              <div class="gift-item-amount">$650</div>
+              <div class="gift-item-status status-open">Open</div>
+            </div>
+          </div>
+          <div class="gift-item" onclick="selectGiftItem(this,'Spa Retreat Weekend','$1,200')">
+            <div class="gift-item-icon">🧖</div>
+            <div>
+              <div class="gift-item-name">Spa Retreat Weekend</div>
+              <div class="gift-item-milestone">💍 Engagement</div>
+            </div>
+            <div>
+              <div class="gift-item-amount">$1,200</div>
+              <div class="gift-item-status status-partial">25% funded</div>
+            </div>
+          </div>
+          <div class="gift-item" onclick="selectGiftItem(this,'Fine Art Print','$420')">
+            <div class="gift-item-icon">🎨</div>
+            <div>
+              <div class="gift-item-name">Fine Art Print</div>
+              <div class="gift-item-milestone">🌹 First Anniversary</div>
+            </div>
+            <div>
+              <div class="gift-item-amount">$420</div>
+              <div class="gift-item-status status-open">Open</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vault-total-row">
+          <div class="vault-stat"><span class="vault-stat-val" id="demoTotal">$4,380</span><span class="vault-stat-lbl">Locked in Vault</span></div>
+          <div class="vault-stat"><span class="vault-stat-val" id="demoCount">23</span><span class="vault-stat-lbl">Contributions</span></div>
+          <div class="vault-stat"><span class="vault-stat-val" id="demoPct">58%</span><span class="vault-stat-lbl">Funded</span></div>
+        </div>
+
+        <button class="btn-gift-registry" onclick="openModal()">Gift to the Vault →</button>
+        <div class="share-row">
+          <button class="share-btn" onclick="toast('Vault link copied!')">Copy Link</button>
+          <button class="share-btn" onclick="toast('Opening WhatsApp...')">WhatsApp</button>
+          <button class="share-btn" onclick="toast('Shared to feed!')">Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gift Panel -->
+    <div class="gift-panel">
+      <div class="panel-title" id="panelTitle">Gift the vault.</div>
+      <p class="panel-sub" id="panelSub">Choose a registry item or contribute freely. Gifts are locked until the milestone unlocks.</p>
+
+      <div class="milestone-section-title">Assign to Milestone</div>
+      <div class="milestone-grid">
+        <button class="ms-btn active" onclick="selectMs(this,'💍 Engagement')"><span class="ms-icon">💍</span>Engagement</button>
+        <button class="ms-btn" onclick="selectMs(this,'🥂 Wedding Day')"><span class="ms-icon">🥂</span>Wedding Day</button>
+        <button class="ms-btn" onclick="selectMs(this,'🌹 First Anniversary')"><span class="ms-icon">🌹</span>Anniversary</button>
+        <button class="ms-btn" onclick="selectMs(this,'🎁 Any Milestone')"><span class="ms-icon">🎁</span>Any Milestone</button>
+      </div>
+
+      <button class="panel-phantom-btn" id="panelPhantomBtn" onclick="connectPhantom()">
+        <svg width="12" height="12" viewBox="0 0 40 40" fill="none"><path d="M20 6C12.268 6 6 12.268 6 20s6.268 14 14 14 14-6.268 14-14S27.732 6 20 6z" fill="white" fill-opacity=".3"/><circle cx="13.5" cy="19.5" r="2.5" fill="white"/><circle cx="26.5" cy="19.5" r="2.5" fill="white"/></svg>
+        <span id="panelPhantomTxt">Pay with Phantom</span>
+      </button>
+      <div class="panel-wallet-info" id="panelWalletInfo">
+        <div class="wallet-dot-green"></div>
+        <span id="panelWalletAddr">Not connected</span>
+      </div>
+
+      <div class="curr-tabs" id="panelCurrTabs">
+        <button class="curr-tab" onclick="setPanelCurr(this,'USD','$',[50,100,250,500,1000])">$</button>
+        <button class="curr-tab active" onclick="setPanelCurr(this,'GBP','£',[50,100,200,500,1000])">£</button>
+        <button class="curr-tab" onclick="setPanelCurr(this,'EUR','€',[50,100,200,500,1000])">€</button>
+        <button class="curr-tab" onclick="setPanelCurr(this,'NGN','₦',[5000,10000,25000,50000,100000])">₦</button>
+        <button class="curr-tab" onclick="setPanelCurr(this,'SOL','◎',[0.1,0.25,0.5,1,2])">◎</button>
+      </div>
+
+      <div class="amt-grid" id="panelAmounts">
+        <button class="amt-btn" onclick="selectAmt(this,50)">£50</button>
+        <button class="amt-btn" onclick="selectAmt(this,100)">£100</button>
+        <button class="amt-btn" onclick="selectAmt(this,200)">£200</button>
+        <button class="amt-btn" onclick="selectAmt(this,500)">£500</button>
+        <button class="amt-btn" onclick="selectAmt(this,1000)">£1,000</button>
+        <button class="amt-btn" onclick="selectAmt(this,'custom')">Custom</button>
+      </div>
+      <div class="form-field" id="panelCustomWrap" style="display:none">
+        <label class="form-lbl">Custom Amount</label>
+        <input type="number" class="form-inp" id="panelCustom" placeholder="Enter amount"/>
+      </div>
+      <div class="form-field">
+        <label class="form-lbl">Your Name</label>
+        <input type="text" class="form-inp" id="panelName" placeholder="e.g. Aunt Victoria"/>
+      </div>
+      <div class="form-field">
+        <label class="form-lbl">Message for the Couple</label>
+        <input type="text" class="form-inp" id="panelMsg" placeholder="Sealed until the milestone…"/>
+      </div>
+      <p class="form-note">Your message is sealed in the vault and delivered at the milestone moment.</p>
+      <button class="btn-send-gift" onclick="panelSend()">Lock Gift in Vault →</button>
+    </div>
+  </div>
+</section>
+
+<!-- DONOR WALL -->
+<section class="donor-section" id="donors">
+  <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span class="section-eyebrow-text">Donor Wall</span></div>
+  <h2 class="section-title" style="margin-top:12px;margin-bottom:4px">Love locked.<br><em>Gratitude eternal.</em></h2>
+  <div class="donor-grid">
+    <div>
+      <h3 class="donor-wall-title">Every gift<br>leaves a <em>mark.</em></h3>
+      <p class="donor-wall-desc">Contributors are honoured on the vault's living wall — a permanent record of those who celebrated with you. Each gift sealed with a message, unlocked with the moment.</p>
+    </div>
+    <div class="donor-feed" id="donorFeed">
+      <div class="donor-row"><div class="donor-avatar" style="background:var(--gold);color:var(--void)">A</div><div><div class="donor-name">Adaeze Okonkwo</div><div class="donor-milestone">🥂 Wedding Day · Paris Suite</div></div><div class="donor-amt">$200</div></div>
+      <div class="donor-row"><div class="donor-avatar" style="background:#3a2a5e;color:#ab9ff2">T</div><div><div class="donor-name">Taiwo & Kehinde</div><div class="donor-milestone">💍 Engagement · Spa Retreat</div></div><div class="donor-amt">◎1.2 SOL</div></div>
+      <div class="donor-row"><div class="donor-avatar" style="background:#1a3a1a;color:#4CAF50">S</div><div><div class="donor-name">Sophia Mensah</div><div class="donor-milestone">🥂 Wedding Day · Album</div></div><div class="donor-amt">£150</div></div>
+      <div class="donor-row"><div class="donor-avatar" style="background:#2a1a0a;color:var(--gold)">C</div><div><div class="donor-name">Chief & Mrs Adeyemi</div><div class="donor-milestone">🌹 Anniversary · Le Creuset</div></div><div class="donor-amt">₦80,000</div></div>
+      <div class="donor-row"><div class="donor-avatar" style="background:#1a1a3a;color:#7c9fe0">R</div><div><div class="donor-name">Remi Olawale</div><div class="donor-milestone">🥂 Wedding Day · Paris Suite</div></div><div class="donor-amt">$500</div></div>
+      <div class="donor-row"><div class="donor-avatar" style="background:#3a1a2a;color:#e06e9a">N</div><div><div class="donor-name">Nkechi Eze</div><div class="donor-milestone">🌹 Anniversary · Fine Art</div></div><div class="donor-amt">€120</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section class="milestones-section" id="milestones">
+  <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span class="section-eyebrow-text">The Vault System</span></div>
+  <h2 class="section-title" style="margin-top:12px">Three locks.<br><em>Three sacred moments.</em></h2>
+  <div class="milestones-grid">
+    <div class="milestone-card">
+      <div class="milestone-card-glow"></div>
+      <div class="milestone-number">01</div>
+      <div class="milestone-badge"><div class="milestone-badge-dot"></div>Milestone One</div>
+      <div class="milestone-title">The Engagement</div>
+      <p class="milestone-desc">The journey begins. Gifts assigned to this vault unlock the moment you say yes — celebrating the promise before the vows. Perfect for experiences that mark the beginning.</p>
+      <div class="milestone-lock">💍</div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-card-glow"></div>
+      <div class="milestone-number">02</div>
+      <div class="milestone-badge"><div class="milestone-badge-dot"></div>Milestone Two</div>
+      <div class="milestone-title">The Wedding Day</div>
+      <p class="milestone-desc">The vault's heart. Wedding Day gifts unlock as you exchange vows — honeymoon suites, weekend escapes, and everything that makes the celebration unforgettable.</p>
+      <div class="milestone-lock">🥂</div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-card-glow"></div>
+      <div class="milestone-number">03</div>
+      <div class="milestone-badge"><div class="milestone-badge-dot"></div>Milestone Three</div>
+      <div class="milestone-title">The First Anniversary</div>
+      <p class="milestone-desc">A year of love sealed in the vault. These gifts unlock on your first anniversary — heirlooms, art, and experiences that celebrate the life you've built together.</p>
+      <div class="milestone-lock">🌹</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHANTOM -->
+<section class="phantom-section" id="phantom">
+  <div class="phantom-inner">
+    <div class="phantom-text">
+      <div class="section-eyebrow"><div class="section-eyebrow-line" style="background:#ab9ff2"></div><span class="section-eyebrow-text" style="color:#ab9ff2">Solana Integration</span></div>
+      <h2>Gift with<br><em>Phantom Wallet.</em></h2>
+      <p>BridalVault runs on Solana Devnet — gift in SOL, see every transaction on-chain, and be part of the future of luxury wedding gifting.</p>
+      <div class="phantom-features">
+        <div class="phantom-feat">
+          <div class="phantom-feat-icon">⚡</div>
+          <div><div class="phantom-feat-title">Instant Settlement</div><div class="phantom-feat-desc">Solana's 400ms block times mean vault contributions are confirmed instantly — no delays, no clearing.</div></div>
+        </div>
+        <div class="phantom-feat">
+          <div class="phantom-feat-icon">🔐</div>
+          <div><div class="phantom-feat-title">Vault Security</div><div class="phantom-feat-desc">Every SOL gift is permanently on-chain. Milestone unlocks are verifiable and immutable. No trust required.</div></div>
+        </div>
+        <div class="phantom-feat">
+          <div class="phantom-feat-icon">🌍</div>
+          <div><div class="phantom-feat-title">Global Gifting</div><div class="phantom-feat-desc">Family across 60 countries can gift in SOL with zero currency fees. The vault holds it all, perfectly organised.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phantom-card">
+      <div class="phantom-status">
+        <div class="phantom-dot" id="phantomDot"></div>
+        <span class="phantom-status-text" id="phantomStatusText">Wallet not connected</span>
+      </div>
+      <div class="phantom-wallet-display" id="phantomWalletDisplay">
+        <div class="phantom-addr" id="phantomAddrDisplay"></div>
+        <div class="phantom-bal" id="phantomBalDisplay">0.00 <span>SOL</span></div>
+      </div>
+      <button class="btn-connect-phantom" id="mainConnectBtn" onclick="connectPhantom()">
+        <svg width="16" height="16" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="white" stroke-width="2" fill="none"/><circle cx="14" cy="20" r="3" fill="white"/><circle cx="26" cy="20" r="3" fill="white"/></svg>
+        Connect Phantom Wallet
+      </button>
+      <button class="btn-disconnect" id="mainDisconnectBtn" onclick="disconnectPhantom()">Disconnect Wallet</button>
+      <div class="phantom-txn-list" id="phantomTxnList">
+        <div class="phantom-txn-head">Recent Vault Transactions</div>
+        <div id="phantomTxns"></div>
+      </div>
+      <p class="phantom-note">Runs on Solana Devnet · No real funds · Built for VBH2.5 Flackathon · BOHBOO Ecosystem</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div>
+      <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span class="section-eyebrow-text">Questions</span></div>
+      <h2 class="section-title" style="margin-top:12px">Everything<br>you need to<br><em>know.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)"><span class="faq-q">What is a milestone unlock?</span><span class="faq-icon">+</span></button><div class="faq-body"><p class="faq-a">Each gift is assigned to one of three milestones — Engagement, Wedding Day, or First Anniversary. Contributions are held in the vault and released only when that milestone date arrives. Love, precisely timed.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)"><span class="faq-q">Are there fees for guests or couples?</span><span class="faq-icon">+</span></button><div class="faq-body"><p class="faq-a">None. Zero. Every contribution goes directly to the vault. A gift should carry only love, never a transaction fee.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)"><span class="faq-q">Which currencies can guests use?</span><span class="faq-icon">+</span></button><div class="faq-body"><p class="faq-a">Guests can contribute in USD, GBP, EUR, NGN, or SOL via Phantom Wallet. All contributions are consolidated in the vault regardless of currency.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)"><span class="faq-q">How does Phantom Wallet work here?</span><span class="faq-icon">+</span></button><div class="faq-body"><p class="faq-a">Connect your Phantom wallet and contribute in SOL directly on Solana Devnet. Transactions are instant, on-chain, and permanently verifiable. Each SOL gift is tied to its milestone in the vault.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)"><span class="faq-q">What if a couple doesn't reach the target?</span><span class="faq-icon">+</span></button><div class="faq-body"><p class="faq-a">Partially funded items still unlock at their milestone date — the couple receives whatever has been contributed. All donors are notified and contributions are never held beyond the milestone date.</p></div></div>
+      <div class="faq-item"><button class="faq-trigger" onclick="toggleFaq(this)"><span class="faq-q">Do guests need to create an account?</span><span class="faq-icon">+</span></button><div class="faq-body"><p class="faq-a">No account required. Open the vault link, choose a gift or amount, leave a message, and contribute. Zero friction by design — the ceremony stays uninterrupted.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Bridal<span>Vault</span></div>
+      <p class="footer-brand-desc">Luxury wedding registry. Gift experiences and heirlooms locked in a vault, unlocked at life's most sacred milestones. Engagement, wedding day, first anniversary. On Solana.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <div class="footer-links">
+        <a href="#how">How It Works</a>
+        <a href="#vault">Live Registry</a>
+        <a href="#milestones">Milestones</a>
+        <a href="#phantom">Phantom Wallet</a>
+        <a href="#" onclick="openModal();return false">Create Your Vault</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 BRIDALVAULT · VBH2.5 FLACKATHON · BOHBOO ECOSYSTEM · SOLANA DEVNET</div>
+    <div class="footer-copy">Love locked. Memories eternal. ◆</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="modal">
+    <div class="modal-top">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-title" id="modalTitle">Gift the vault.</div>
+      <div class="modal-subtitle" id="modalSubtitle">Contributing to Amara & Tobenna's BridalVault</div>
+    </div>
+    <div class="modal-body">
+      <div id="modalForm">
+        <div class="modal-curr-tabs">
+          <button class="modal-curr-tab active" onclick="setModalCurr(this,'USD','$',[50,100,250,500,1000])">$</button>
+          <button class="modal-curr-tab" onclick="setModalCurr(this,'GBP','£',[50,100,200,500,1000])">£</button>
+          <button class="modal-curr-tab" onclick="setModalCurr(this,'EUR','€',[50,100,200,500,1000])">€</button>
+          <button class="modal-curr-tab" onclick="setModalCurr(this,'NGN','₦',[5000,10000,25000,50000,100000])">₦</button>
+          <button class="modal-curr-tab" onclick="setModalCurr(this,'SOL','◎',[0.1,0.25,0.5,1,2])">◎ SOL</button>
+        </div>
+        <div class="modal-amts" id="modalAmounts">
+          <button class="modal-chip" onclick="selectModalAmt(this,50)">$50</button>
+          <button class="modal-chip" onclick="selectModalAmt(this,100)">$100</button>
+          <button class="modal-chip" onclick="selectModalAmt(this,250)">$250</button>
+          <button class="modal-chip" onclick="selectModalAmt(this,500)">$500</button>
+          <button class="modal-chip" onclick="selectModalAmt(this,1000)">$1,000</button>
+          <button class="modal-chip" onclick="selectModalAmt(this,'custom')">Custom</button>
+        </div>
+        <div class="modal-field" id="modalCustomWrap" style="display:none">
+          <label class="modal-lbl">Custom Amount</label>
+          <input type="number" class="modal-inp" id="modalCustom" placeholder="Enter amount"/>
+        </div>
+        <div class="modal-field">
+          <label class="modal-lbl">Milestone</label>
+          <select class="modal-inp" id="modalMilestone" style="cursor:pointer">
+            <option>💍 Engagement</option>
+            <option>🥂 Wedding Day</option>
+            <option>🌹 First Anniversary</option>
+            <option>🎁 Any Milestone</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label class="modal-lbl">Your Name</label>
+          <input type="text" class="modal-inp" id="modalName" placeholder="e.g. Auntie Grace"/>
+        </div>
+        <div class="modal-field">
+          <label class="modal-lbl">Sealed Message for the Couple</label>
+          <input type="text" class="modal-inp" id="modalMsg" placeholder="Words that will unlock with the moment…"/>
+        </div>
+        <button class="modal-btn" onclick="submitModal()">Lock Gift in Vault →</button>
+      </div>
+      <div class="modal-success" id="modalSuccess">
+        <div class="success-mark">◆</div>
+        <div class="success-h">Locked in the vault.</div>
+        <p class="success-p">Your gift and message are sealed. They'll be delivered to Amara & Tobenna at exactly the right moment.</p>
+        <button class="modal-btn" style="margin-top:20px" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ── CURSOR
+if(window.matchMedia('(pointer:fine)').matches){
+  const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  document.addEventListener('mousemove',e=>{
+    cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+    ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+  });
+  document.querySelectorAll('button,a,select,.gift-item,.registry-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='48px';ring.style.height='48px'});
+    el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.width='32px';ring.style.height='32px'});
+  });
+}
+
+// ── HAMBURGER
+function toggleDrawer(){
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileDrawer').classList.toggle('open');
+}
+function closeDrawer(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileDrawer').classList.remove('open');
+}
+window.addEventListener('scroll',()=>closeDrawer(),{passive:true});
+
+// ── STATE
+let panelCurr='GBP',panelSym='£',panelAmt=0;
+let modalCurr='USD',modalSym='$',modalAmt=0;
+let demoTotalNum=4380,demoCountNum=23;
+const demoGoal=7560;
+let selectedMs='💍 Engagement';
+let selectedGift='';
+const avatarColors=['#C9A84C','#7c5cbf','#1a3a2a','#3a2a5e','#2a1a0a','#3a1a2a','#1a1a3a'];
+
+// ── WALLET
+let walletConnected=false,walletAddress=null;
+const mockTxns=[];
+
+async function connectPhantom(){
+  const provider=window.solana;
+  if(!provider||!provider.isPhantom){
+    toast('Phantom not detected — demo mode activated');
+    simulateWalletConnect();return;
+  }
+  try{
+    const resp=await provider.connect();
+    walletAddress=resp.publicKey.toString();
+    onWalletConnected(walletAddress);
+  }catch(e){toast('Connection cancelled.');}
+}
+
+function simulateWalletConnect(){
+  const chars='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let addr='';for(let i=0;i<44;i++)addr+=chars[Math.floor(Math.random()*chars.length)];
+  walletAddress=addr;onWalletConnected(walletAddress);
+}
+
+function onWalletConnected(addr){
+  walletConnected=true;
+  const short=addr.slice(0,4)+'...'+addr.slice(-4);
+  const bal=(Math.random()*8+0.5).toFixed(4);
+  document.getElementById('navPhantomText').textContent=short;
+  document.getElementById('panelPhantomTxt').textContent='✓ '+short;
+  document.getElementById('panelPhantomBtn').style.background='linear-gradient(135deg,#4CAF50,#2e7d32)';
+  document.getElementById('panelWalletInfo').classList.add('show');
+  document.getElementById('panelWalletAddr').textContent=short+' · Devnet';
+  document.getElementById('phantomDot').classList.add('connected');
+  document.getElementById('phantomStatusText').textContent='Connected · Solana Devnet';
+  document.getElementById('phantomAddrDisplay').textContent=addr;
+  document.getElementById('phantomBalDisplay').innerHTML=bal+' <span>SOL</span>';
+  document.getElementById('phantomWalletDisplay').classList.add('show');
+  document.getElementById('mainConnectBtn').style.display='none';
+  document.getElementById('mainDisconnectBtn').classList.add('show');
+  toast('◆ Vault connected: '+short);
+}
+
+function disconnectPhantom(){
+  if(window.solana&&window.solana.disconnect)window.solana.disconnect();
+  walletConnected=false;walletAddress=null;
+  document.getElementById('navPhantomText').textContent='Phantom';
+  document.getElementById('panelPhantomTxt').textContent='Pay with Phantom';
+  document.getElementById('panelPhantomBtn').style.background='';
+  document.getElementById('panelWalletInfo').classList.remove('show');
+  document.getElementById('phantomDot').classList.remove('connected');
+  document.getElementById('phantomStatusText').textContent='Wallet not connected';
+  document.getElementById('phantomWalletDisplay').classList.remove('show');
+  document.getElementById('mainConnectBtn').style.display='flex';
+  document.getElementById('mainDisconnectBtn').classList.remove('show');
+  document.getElementById('phantomTxnList').classList.remove('show');
+  toast('Wallet disconnected.');
+}
+
+function recordPhantomTxn(amt,sym){
+  const chars='0123456789abcdef';let hash='';
+  for(let i=0;i<8;i++)hash+=chars[Math.floor(Math.random()*chars.length)];
+  const list=document.getElementById('phantomTxns');
+  const item=document.createElement('div');item.className='phantom-txn-item';
+  item.innerHTML=`<span class="txn-hash">${hash}...devnet</span><span class="txn-amt">+${sym}${amt}</span>`;
+  list.insertBefore(item,list.firstChild);
+  document.getElementById('phantomTxnList').classList.add('show');
+}
+
+// ── MILESTONE SELECTOR (hero)
+function activeMilestone(el){
+  document.querySelectorAll('.vault-milestone-row .milestone-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── MILESTONE SELECTOR (panel)
+function selectMs(el,ms){
+  document.querySelectorAll('.milestone-grid .ms-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');selectedMs=ms;
+}
+
+// ── SELECT GIFT ITEM
+function selectGiftItem(el,name,price){
+  document.querySelectorAll('.gift-item').forEach(i=>i.style.outline='none');
+  el.style.outline='2px solid var(--gold)';
+  selectedGift=name;
+  document.getElementById('panelTitle').textContent='Gift: '+name;
+  document.getElementById('panelSub').textContent=price+' · Select your contribution amount below.';
+}
+
+// ── PANEL CURRENCY
+function setPanelCurr(el,curr,sym,amounts){
+  document.querySelectorAll('#panelCurrTabs .curr-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');panelCurr=curr;panelSym=sym;panelAmt=0;
+  const grid=document.getElementById('panelAmounts');grid.innerHTML='';
+  amounts.forEach(a=>{
+    const btn=document.createElement('button');btn.className='amt-btn';
+    btn.textContent=sym+(typeof a==='number'&&a<10?a:a.toLocaleString());
+    btn.onclick=()=>selectAmt(btn,a);grid.appendChild(btn);
+  });
+  const c=document.createElement('button');c.className='amt-btn';c.textContent='Custom';
+  c.onclick=()=>selectAmt(c,'custom');grid.appendChild(c);
+  document.getElementById('panelCustomWrap').style.display='none';
+}
+
+function selectAmt(el,a){
+  document.querySelectorAll('#panelAmounts .amt-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  if(a==='custom'){panelAmt=0;document.getElementById('panelCustomWrap').style.display='block';}
+  else{panelAmt=a;document.getElementById('panelCustomWrap').style.display='none';}
+}
+
+function panelSend(){
+  const name=document.getElementById('panelName').value.trim();
+  const msg=document.getElementById('panelMsg').value.trim();
+  const customVal=parseFloat(document.getElementById('panelCustom').value)||0;
+  const finalAmt=panelAmt||customVal;
+  if(!finalAmt){toast('Please select or enter an amount.');return;}
+  if(!name){toast('Please enter your name.');return;}
+  if(panelCurr==='SOL'&&!walletConnected){toast('Connect Phantom to gift in SOL');return;}
+  addToDonorFeed(name,msg||'Wishing you a lifetime of joy.',panelSym+finalAmt.toLocaleString(),selectedMs||selectedGift||'🎁 Vault',avatarColors[Math.floor(Math.random()*avatarColors.length)]);
+  if(panelCurr==='SOL')recordPhantomTxn(finalAmt,'◎');
+  const usdEquiv=panelCurr==='NGN'?Math.round(finalAmt/1600):panelCurr==='SOL'?Math.round(finalAmt*160):Math.round(finalAmt);
+  demoTotalNum+=usdEquiv;demoCountNum++;updateDemoStats();
+  document.getElementById('panelName').value='';
+  document.getElementById('panelMsg').value='';
+  document.getElementById('panelCustom').value='';
+  document.querySelectorAll('#panelAmounts .amt-btn').forEach(b=>b.classList.remove('active'));
+  panelAmt=0;
+  toast('◆ Gift locked in vault! Thank you, '+name+'.');
+}
+
+function addToDonorFeed(name,msg,amt,milestone,color){
+  const feed=document.getElementById('donorFeed');
+  const row=document.createElement('div');row.className='donor-row';
+  row.style.background='rgba(201,168,76,.08)';
+  row.innerHTML=`<div class="donor-avatar" style="background:${color}">${name.charAt(0).toUpperCase()}</div><div><div class="donor-name">${name}</div><div class="donor-milestone">${milestone}</div></div><div class="donor-amt">${amt}</div>`;
+  feed.insertBefore(row,feed.firstChild);feed.scrollTop=0;
+  setTimeout(()=>row.style.background='',3000);
+}
+
+function updateDemoStats(){
+  const pct=Math.min(Math.round((demoTotalNum/demoGoal)*100),100);
+  document.getElementById('demoTotal').textContent='$'+demoTotalNum.toLocaleString();
+  document.getElementById('demoCount').textContent=demoCountNum;
+  document.getElementById('demoPct').textContent=pct+'%';
+}
+
+// ── MODAL
+function openModal(){
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('modalForm').style.display='block';
+  document.getElementById('modalSuccess').classList.remove('show');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+  modalAmt=0;
+  document.querySelectorAll('.modal-chip').forEach(c=>c.classList.remove('active'));
+  document.getElementById('modalCustomWrap').style.display='none';
+  document.getElementById('modalName').value='';
+  document.getElementById('modalMsg').value='';
+  document.getElementById('modalCustom').value='';
+}
+function closeOverlay(e){if(e.target===document.getElementById('overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function setModalCurr(el,curr,sym,amounts){
+  document.querySelectorAll('.modal-curr-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');modalCurr=curr;modalSym=sym;modalAmt=0;
+  const grid=document.getElementById('modalAmounts');grid.innerHTML='';
+  amounts.forEach(a=>{
+    const btn=document.createElement('button');btn.className='modal-chip';
+    btn.textContent=sym+(a<10?a:a.toLocaleString());
+    btn.onclick=()=>selectModalAmt(btn,a);grid.appendChild(btn);
+  });
+  const c=document.createElement('button');c.className='modal-chip';c.textContent='Custom';
+  c.onclick=()=>selectModalAmt(c,'custom');grid.appendChild(c);
+  document.getElementById('modalCustomWrap').style.display='none';
+}
+
+function selectModalAmt(el,a){
+  document.querySelectorAll('.modal-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  if(a==='custom'){modalAmt=0;document.getElementById('modalCustomWrap').style.display='block';}
+  else{modalAmt=a;document.getElementById('modalCustomWrap').style.display='none';}
+}
+
+function submitModal(){
+  const name=document.getElementById('modalName').value.trim();
+  const msg=document.getElementById('modalMsg').value.trim();
+  const customVal=parseFloat(document.getElementById('modalCustom').value)||0;
+  const finalAmt=modalAmt||customVal;
+  const milestone=document.getElementById('modalMilestone').value;
+  if(!finalAmt){toast('Please select or enter an amount.');return;}
+  if(!name){toast('Please enter your name.');return;}
+  if(modalCurr==='SOL'&&!walletConnected){toast('Connect Phantom to gift in SOL');return;}
+  addToDonorFeed(name,msg||'Wishing you endless love.',modalSym+finalAmt.toLocaleString(),milestone,avatarColors[Math.floor(Math.random()*avatarColors.length)]);
+  if(modalCurr==='SOL')recordPhantomTxn(finalAmt,'◎');
+  const usdEquiv=modalCurr==='NGN'?Math.round(finalAmt/1600):modalCurr==='SOL'?Math.round(finalAmt*160):Math.round(finalAmt);
+  demoTotalNum+=usdEquiv;demoCountNum++;updateDemoStats();
+  document.getElementById('modalForm').style.display='none';
+  document.getElementById('modalSuccess').classList.add('show');
+}
+
+// ── FAQ
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item'),wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// ── TOAST
+function toast(msg){
+  const t=document.getElementById('toastEl');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ── SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:.07});
+document.querySelectorAll('.step-item,.phantom-feat,.milestone-card,.gift-item').forEach(s=>{
+  s.style.opacity='0';s.style.transform='translateY(20px)';
+  s.style.transition='opacity .65s ease,transform .65s ease';
+  obs.observe(s);
+});
+
+// ── COUNT ANIMATION
+function animateCount(el,target){
+  let n=0;const step=target/70;
+  const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=Math.floor(n).toLocaleString();},28);
+}
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    animateCount(document.getElementById('heroVaults'),312);
+    animateCount(document.getElementById('heroGifts'),2847);
+  },400);
+});
+
+// ── Auto-connect if Phantom already trusted
+window.addEventListener('load',async()=>{
+  if(window.solana?.isPhantom){
+    try{
+      const resp=await window.solana.connect({onlyIfTrusted:true});
+      if(resp.publicKey)onWalletConnected(resp.publicKey.toString());
+    }catch(e){}
+  }
+});
+</script>
+</body>
+</html>
